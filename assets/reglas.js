@@ -16,7 +16,8 @@
              hora: 'entry.498461953', grupo: 'entry.558262599', notas: 'entry.1877659846', ofertas: 'entry.112878101' },
     maxGrupo: 10, minHorasAntes: 2, maxDiasAntes: 30,
     ultima: { 0: '8:00 PM', 1: '8:00 PM', 2: '8:00 PM', 3: '8:00 PM', 4: '8:00 PM', 5: '9:00 PM', 6: '9:00 PM' },
-    cerrado: [],                                                   // feriados 'yyyy-MM-dd' (igual que CFG.cerrado)
+    ultimaFecha: { '2026-12-24': '2:30 PM', '2026-12-31': '2:30 PM' },   // medio turno (igual que CFG.ultimaFecha)
+    cerrado: ['2026-12-25', '2027-01-01'],                         // feriados 'yyyy-MM-dd' (igual que CFG.cerrado)
     especiales: [{ fecha: '2026-10-17', desde: '5:00 PM', nombre: 'Salsa Night' }]
   };
   var SALSA = {
@@ -91,7 +92,7 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha || '') || HORAS.indexOf(h) === -1) return 'invalido';
     var cuando = instante(fecha, h), dow = diaSemana(fecha);
     if (GENERAL.cerrado.indexOf(fecha) !== -1) return 'cerrado';
-    if (minutos(h) > minutos(GENERAL.ultima[dow])) return 'horario';
+    if (minutos(h) > minutos(GENERAL.ultimaFecha[fecha] || GENERAL.ultima[dow])) return 'horario';
     for (var i = 0; i < GENERAL.especiales.length; i++) {
       var x = GENERAL.especiales[i];
       if (x.fecha === fecha && minutos(h) >= minutos(x.desde)) return 'especial';
